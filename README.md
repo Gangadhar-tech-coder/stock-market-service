@@ -11,10 +11,20 @@ stores it locally in SQLite, and exposes it via REST APIs.
 - Unit tests with mocked external calls
 
 ## Architecture
-api/        -> FastAPI routes  
-services/   -> business logic  
-storage/    -> database layer  
-tests/      -> unit tests  
+
+The application is structured so that each module has a single responsibility:
+
+fetcher.py handles communication with Yahoo Finance
+
+service.py contains business logic such as validation, deduplication, and persistence
+
+database.py manages SQLite schema and sessions
+
+main.py defines API routes and HTTP concerns
+
+tests/ contains unit tests for core logic
+
+This separation ensures clarity and long-term maintainability. 
 
 ## Setup & Run
 
